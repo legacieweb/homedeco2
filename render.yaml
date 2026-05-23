@@ -1,0 +1,25 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: homedeco-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run backend
+    envVars:
+      - key: PORT
+        value: 3001
+      - fromGroup: homedeco-env
+
+  # Frontend Static Site
+  - type: static
+    name: homedeco-frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: homedeco-backend
+          property: host
